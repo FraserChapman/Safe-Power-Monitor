@@ -98,7 +98,7 @@ class PowerWatcher(GpioWatcher):
 class FunctionWatcher(GpioWatcher):
   # TODO : single press, double press, long press, etc...
   def callbackFunc(self, channel):
-    subprocess.call(['sudo killall -9 retroarch'], shell=True)
+    subprocess.call(['sudo killall -TERM retroarch mame 2>/dev/null'], shell=True)
     log(666, "Killall button pressed.")
     
 class BatteryWatcher(GpioWatcher):
